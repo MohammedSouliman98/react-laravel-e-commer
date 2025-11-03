@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+tr:nth-child(even) {
+  background-color: rgb(184, 184, 184);
+}
