@@ -1,49 +1,46 @@
 import { useState } from "react";
-import axios from "axios";
 import Cookies from "universal-cookie";
 import { useContext } from "react";
 import { User } from "../context/context";
 import { useNavigate } from "react-router-dom";
+import axiosClient from "../api/axios";
+import { Login } from "../api/api";
+import Header from "../userhome/header";
+import image from "./image.jpg";
 
-function Login() {
-  let [email, setemail] = useState();
-  let [password, setpassword] = useState([]);
-  let [accept, setaccept] = useState();
+function login() {
+  const [email, setemail] = useState();
+  const [password, setpassword] = useState([]);
+  const [accept, setaccept] = useState();
   const [error, seterror] = useState();
   const cookie = new Cookies();
-  const token = useContext(User);
   const nav = useNavigate();
+
+  console.log(image);
+
   function submit(e) {
     e.preventDefault();
-    let flag = false;
     setaccept(true);
-
-    if (!email || password.length < 3) {
-      flag = false;
-    } else {
-      flag = true;
-    }
-
-    if (flag) {
-      try {
-        return axios
-          .post("http://localhost:8000/api/login", {
-            email: email,
-            password: password,
-          })
-          .then((res) => {
-            cookie.set("auth", res.data.token);
-            token.setauth(res.data);
-            nav("/dashboard");
-          });
-      } catch (err) {
-        error = err;
-      }
+    try {
+      axiosClient
+        .post(`/${Login}`, {
+          email: email,
+          password: password,
+        })
+        .then((res) => {
+          cookie.set("auth", res.data.token);
+          cookie.set("name", res.data.data.name);
+          cookie.set("roles", res.data.data.roles[0].name);
+          nav("/dashboard");
+        });
+    } catch (err) {
+      error = err;
     }
   }
 
   return (
     <>
+      <Header />
       <div className="flex justify-between items-center absolute top-0 right-0 bottom-0 left-0">
         <div className=" h-screen w-screen pt-20 md:w-[50%] lg:w-[50%]  content-center">
           <form
@@ -92,12 +89,11 @@ function Login() {
           </form>
         </div>
         <div className="max-md:hidden h-screen w-screen   bg-blue-500 md:w-[50%] lg:w-[50%]   content-center">
-          {/* <img src="image.jpg" className="flex" alt="" /> */}
-          <div className=""></div>
+          <img src={image} className="flex w-full h-full object-cover" alt="" />
         </div>
       </div>
     </>
   );
 }
 
-export default Login;
+export default login;

@@ -1,4 +1,5 @@
 import { createContext, useState } from "react";
+import Cookies from "universal-cookie";
 
 export const User = createContext({});
 export default function userProvider({ children }) {

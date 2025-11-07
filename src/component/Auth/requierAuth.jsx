@@ -1,28 +1,34 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import Cookies from "universal-cookie";
-export default function requierAuth() {
-  const [users, setusers] = useState([]);
+import { baseurl, users } from "../api/api";
+import axiosClient from "../api/axios";
+import Error from "../errors/404";
+export default function requierAuth({ allowedrole }) {
+  const [user, setuser] = useState([]);
   const cookie = new Cookies();
-
+  const roles = cookie.get("roles");
   useEffect(() => {
-    async function getusers() {
+    async function getuser() {
       try {
-        await axios
-          .get("http://localhost:8000/api/users", {
-            headers: {
-              Accept: "application/json",
-              Authorization: `Bearer ${cookie.get("auth")}`,
-            },
-          })
+        return await axiosClient
+          .get(`${baseurl}/${users}/${cookie.get("user").id}`)
           .then((res) => {
-            setusers(res.data);
+            setuser(res.data);
           });
       } catch (error) {}
     }
-    getusers();
+    getuser();
   }, []);
+  // console.log(allowedrole.includes(roles));
 
-  return cookie.get("auth") && users ? <Outlet /> : <Navigate to={"/login"} />;
+  return cookie.get("auth") && user !== "" ? (
+    allowedrole.includes(roles) ? (
+      <Outlet />
+    ) : (
+      <Error />
+    )
+  ) : (
+    <Navigate to={"/login"} />
+  );
 }

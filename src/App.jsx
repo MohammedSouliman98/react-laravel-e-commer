@@ -1,24 +1,43 @@
 import Signup from "./component/Auth/signup";
 import Login from "./component/Auth/login";
 import Dashboard from "./component/dashboard/dashboard";
-import Header from "./component/userhome/header";
-import Users from "./component/dashboard/users";
-import RequierAuth from "./component/Auth/requierAuth";
-import Updateuser from "./component/dashboard/updateuser";
-import { Route, Routes } from "react-router-dom";
 
+import Users from "./component/dashboard/users/users";
+import RequierAuth from "./component/Auth/requierAuth";
+import UpdateUser from "./component/dashboard/users/updateUser";
+import Error from "./component/errors/404";
+import CreatUser from "./component/dashboard/users/createuser";
+import { Route, Routes } from "react-router-dom";
+import Category from "./component/dashboard/category/category";
+import Createcategory from "./component/dashboard/category/createcategroy";
+import Updatecategory from "./component/dashboard/category/updatecategory";
+import Products from "./component/dashboard/products/products";
+import Createproduts from "./component/dashboard/products/createporducts";
+import Updateproducts from "./component/dashboard/products/updateproduct";
 function App() {
   return (
     <>
-      <Header />
-
       <Routes>
-        {/* <Route element={<RequierAuth />}> */}
-        <Route path="/dashboard" element={<Dashboard />}>
-          <Route path="users" element={<Users />} />
-          <Route path="users/:id" element={<Updateuser />} />
+        <Route element={<RequierAuth allowedrole={["writer", "admin"]} />}>
+          <Route path="/dashboard" element={<Dashboard />}>
+            <Route element={<RequierAuth allowedrole={["admin"]} />}>
+              <Route path="users" element={<Users />} />
+              <Route path="users/create" element={<CreatUser />} />
+              <Route path="users/:id" element={<UpdateUser />} />
+            </Route>
+            <Route element={<RequierAuth allowedrole={["admin", "writer"]} />}>
+              <Route path="categorys" element={<Category />} />
+              <Route path="categorys/create" element={<Createcategory />} />
+              <Route path="category/:id" element={<Updatecategory />} />
+            </Route>
+            <Route element={<RequierAuth allowedrole={["admin", "writer"]} />}>
+              <Route path="products" element={<Products />} />
+              <Route path="products/create" element={<Createproduts />} />
+              <Route path="product/:id" element={<Updateproducts />} />
+            </Route>
+          </Route>
         </Route>
-        {/* </Route> */}
+        <Route path="/*" element={<Error />} />
         <Route path="/register" element={<Signup />} />
         <Route path="/login" element={<Login />} />
       </Routes>

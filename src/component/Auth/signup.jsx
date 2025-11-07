@@ -4,48 +4,50 @@ import Cookies from "universal-cookie";
 import { useContext } from "react";
 import { User } from "../context/context";
 import { useNavigate } from "react-router-dom";
+import axiosClient from "../api/axios";
+import { Register } from "../api/api";
+import Header from "../userhome/header";
+import image from "./image.jpg";
 
 function signup() {
   const [username, setusername] = useState();
   const [email, setemail] = useState();
   const [password, setpassword] = useState([]);
-  const [password_comfirmation, setpassword_comfirmation] = useState([]);
+  const [password_confirmation, setpassword_confirmation] = useState([]);
   const [accept, setaccept] = useState();
   const [error, seterror] = useState();
   const cookie = new Cookies();
-  const token = useContext(User);
+  const userauth = useContext(User);
   const nav = useNavigate();
   function submit(e) {
     e.preventDefault();
-    let flag = false;
     setaccept(true);
+    try {
+      axiosClient
+        .post(`/${Register}`, {
+          name: username,
+          email: email,
+          password: password,
+          password_confirmation: password_confirmation,
+        })
+        .then((res) => {
+          cookie.set("auth", res.data.token);
+          cookie.set("name", res.data.data.name);
+          cookie.set("roles", res.data.data.roles[0].name);
 
-    if (!email || password.length < 3) {
-      flag = false;
-    } else {
-      flag = true;
-    }
-
-    if (flag) {
-      try {
-        return axios
-          .post("http://localhost:8000/api/login", {
-            email: email,
-            password: password,
-          })
-          .then((res) => {
-            cookie.set("auth", res.data.token);
-            token.setauth(res.data);
-            nav("/dashboard");
-          });
-      } catch (err) {
-        error = err;
-      }
+          userauth.setauth(res.data);
+          nav("/dashboard");
+        });
+    } catch (err) {
+      error = err;
+      console.log(err);
     }
   }
 
   return (
     <>
+      <Header />
+
       <div className="flex justify-between items-center absolute top-0 right-0  left-0">
         <div className=" w-screen pt-20 h-screen  md:w-[50%] lg:w-[50%]   content-center">
           <form
@@ -81,6 +83,7 @@ function signup() {
               name="email"
               placeholder="Email"
               id="email"
+              value={email}
               onChange={(e) => setemail(e.target.value)}
             />
             {!email && accept ? (
@@ -97,6 +100,7 @@ function signup() {
               className="font-medium  text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300  "
               name="password"
               id="password"
+              value={password}
               onChange={(e) => setpassword(e.target.value)}
             />
 
@@ -112,7 +116,8 @@ function signup() {
               className="font-medium  text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300  "
               name="password_comfirmation"
               id="password_comfirmation"
-              onChange={(e) => setpassword(e.target.value)}
+              value={password_confirmation}
+              onChange={(e) => setpassword_confirmation(e.target.value)}
             />
             <button className=" mt-2 px-5 py-2 bg-blue-500 border border-blue-500 text-white rounded capitalize  hover:bg-white hover:text-black transition-all duration-300 ">
               submit
@@ -120,8 +125,7 @@ function signup() {
           </form>
         </div>
         <div className="max-md:hidden h-screen w-screen   bg-blue-500 md:w-[50%] lg:w-[50%]   content-center">
-          {/* <img src="image.jpg" className="flex" alt="" /> */}
-          <div className="">fsdfsd</div>
+          <img src={image} className="flex w-full h-full object-cover" alt="" />
         </div>
       </div>
     </>
