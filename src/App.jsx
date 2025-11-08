@@ -28,12 +28,12 @@ function App() {
             <Route element={<RequierAuth allowedrole={["admin", "writer"]} />}>
               <Route path="categorys" element={<Category />} />
               <Route path="categorys/create" element={<Createcategory />} />
-              <Route path="category/:id" element={<Updatecategory />} />
+              <Route path="categorys/:id" element={<Updatecategory />} />
             </Route>
             <Route element={<RequierAuth allowedrole={["admin", "writer"]} />}>
               <Route path="products" element={<Products />} />
               <Route path="products/create" element={<Createproduts />} />
-              <Route path="product/:id" element={<Updateproducts />} />
+              <Route path="products/:id" element={<Updateproducts />} />
             </Route>
           </Route>
         </Route>

@@ -1,12 +1,13 @@
 import { NavLink } from "react-router-dom";
 import Table from "../table";
-
 function category() {
   const headers = [
     {
+      key: "id",
       name: "id",
     },
     {
+      key: "name",
       name: "category",
     },
   ];
@@ -31,7 +32,7 @@ function category() {
           />
         </svg>
       </NavLink>
-      <Table headers={headers} />
+      <Table headers={headers} type={"category"} />
     </>
   );
 }

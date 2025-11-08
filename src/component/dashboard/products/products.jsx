@@ -37,7 +37,7 @@ function products() {
           />
         </svg>
       </NavLink>
-      <Table headers={headers} />
+      <Table headers={headers} type={"product"} />
     </>
   );
 }

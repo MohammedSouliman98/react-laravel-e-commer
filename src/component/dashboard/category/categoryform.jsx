@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosClient from "../../api/axios";
-import { users } from "../../api/api";
+import { category } from "../../api/api";
 
 function categoryForm(props) {
-  const [category, setcategory] = useState();
+  const [categoryname, setcategoryname] = useState();
   const [error, seterror] = useState();
   const id = window.location.pathname.split("/").slice(-1);
   const nav = useNavigate();
 
   if (props.type == "update") {
     useEffect(() => {
-      axiosClient.get(`/${users}/${id}`).then((res) => {
-        setcategory(res.data.data.category);
+      axiosClient.get(`/${category}/${id}`).then((res) => {
+        setcategoryname(res.data.name);
       });
     }, []);
   }
@@ -22,24 +22,24 @@ function categoryForm(props) {
     try {
       if (props.type == "update") {
         axiosClient
-          .patch(`/${users}/${id}`, {
-            category: category,
+          .patch(`/${category}/${id}`, {
+            name: categoryname,
           })
           .then((res) => {
             console.log(res.data);
-            nav("/dashboard/category");
+            nav("/dashboard/categorys");
           })
           .catch((err) => {
             seterror(err.response.data.errors);
           });
       } else {
         axiosClient
-          .post(`/${users}`, {
-            category: category,
+          .post(`/${category}`, {
+            name: categoryname,
           })
           .then((res) => {
             console.log(res.data);
-            nav("/dashboard/category");
+            nav("/dashboard/categorys");
           })
           .catch((err) => {
             seterror(err.response.data.errors);
@@ -48,7 +48,7 @@ function categoryForm(props) {
     } catch {}
   }
   return (
-    <div className="    w-full content-center">
+    <div className=" w-full content-center">
       <form onSubmit={submit} className="flex relative flex-col w-full   p-5">
         <h1 className="font-bold text-md text-blue-500 capitalize ">
           {props.type} category
@@ -63,8 +63,8 @@ function categoryForm(props) {
           name="username"
           placeholder="user name"
           id="username"
-          value={category}
-          onChange={(e) => setcategory(e.target.value)}
+          value={categoryname}
+          onChange={(e) => setcategoryname(e.target.value)}
         />
 
         <button className="w-fit mt-2 px-5 py-2 bg-blue-500 border border-blue-500 text-white rounded capitalize  hover:bg-white hover:text-black transition-all duration-300 ">
