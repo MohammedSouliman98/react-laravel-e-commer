@@ -3,7 +3,6 @@ import { baseurl } from "./api";
 import Cookies from "universal-cookie";
 
 const cookie = new Cookies();
-
 const axiosClient = axios.create({
   baseURL: baseurl,
   headers: {

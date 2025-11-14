@@ -1,9 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 import Cookies from "universal-cookie";
 import { useContext } from "react";
 import { User } from "../context/context";
-import { useNavigate } from "react-router-dom";
 import axiosClient from "../api/axios";
 import { Register } from "../api/api";
 import Header from "../userhome/header";
@@ -18,7 +16,6 @@ function signup() {
   const [error, seterror] = useState();
   const cookie = new Cookies();
   const userauth = useContext(User);
-  const nav = useNavigate();
   function submit(e) {
     e.preventDefault();
     setaccept(true);
@@ -36,7 +33,7 @@ function signup() {
           cookie.set("roles", res.data.data.roles[0].name);
 
           userauth.setauth(res.data);
-          nav("/dashboard");
+          window.location.pathname = "/dashboard";
         });
     } catch (err) {
       error = err;

@@ -4,16 +4,17 @@ import axiosClient from "../api/axios";
 
 function table(props) {
   const [data, setdata] = useState([]);
+  const [images, setimages] = useState([]);
   const [runuseeffect, setrunuseeffect] = useState(0);
   const [loading, setloading] = useState(false);
   useEffect(() => {
     setloading(true);
     axiosClient.get(`/${props.type}`).then((res) => {
       setloading(false);
-      setdata(res.data);
+      setdata(res.data.data);
     });
   }, [runuseeffect]);
-
+  console.log(data);
   function edituser(id) {
     try {
       response = axiosClient
@@ -56,7 +57,11 @@ function table(props) {
                 className="px-6 py-4 whitespace-no-wrap border-b border-gray-500">
                 <div className="text-sm leading-5 text-blue-900">
                   {header.key !== "roles"
-                    ? data[header.key]
+                    ? header.key == "image"
+                      ? data[header.key].map((img, key) => (
+                          <img key={key} src={requier(img)} />
+                        ))
+                      : data[header.key]
                     : data[header.key].map((role) => (
                         <span className="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
                           <span

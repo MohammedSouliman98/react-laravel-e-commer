@@ -20,7 +20,6 @@ export default function requierAuth({ allowedrole }) {
     }
     getuser();
   }, []);
-  // console.log(allowedrole.includes(roles));
 
   return cookie.get("auth") && user !== "" ? (
     allowedrole.includes(roles) ? (

@@ -4,16 +4,28 @@ import Table from "../table";
 function products() {
   const headers = [
     {
+      key: "id",
       name: "id",
     },
     {
+      key: "name",
       name: "name",
     },
     {
-      name: "image",
+      key: "price",
+      name: "price",
     },
     {
-      name: "number",
+      key: "discount",
+      name: "discount",
+    },
+    {
+      key: "category",
+      name: "category",
+    },
+    {
+      key: "images",
+      name: "images",
     },
   ];
 

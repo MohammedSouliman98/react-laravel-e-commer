@@ -1,8 +1,5 @@
 import { useState } from "react";
 import Cookies from "universal-cookie";
-import { useContext } from "react";
-import { User } from "../context/context";
-import { useNavigate } from "react-router-dom";
 import axiosClient from "../api/axios";
 import { Login } from "../api/api";
 import Header from "../userhome/header";
@@ -14,7 +11,6 @@ function login() {
   const [accept, setaccept] = useState();
   const [error, seterror] = useState();
   const cookie = new Cookies();
-  const nav = useNavigate();
 
   console.log(image);
 
@@ -28,10 +24,11 @@ function login() {
           password: password,
         })
         .then((res) => {
+          cookie.remove("auth");
           cookie.set("auth", res.data.token);
           cookie.set("name", res.data.data.name);
           cookie.set("roles", res.data.data.roles[0].name);
-          nav("/dashboard");
+          window.location.pathname = "/dashboard";
         });
     } catch (err) {
       error = err;

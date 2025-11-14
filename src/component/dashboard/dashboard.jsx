@@ -8,10 +8,10 @@ function Dashboard() {
       <Header />
 
       <div className="h-screen">
-        <div className="flex py-5 h-screen">
+        <div className="flex py-5 h-screen ">
           <div
             id="sidbar"
-            className="sidbar w-[20%]   px-5 font-bold text-xl border-r border-gray-500  transition-all duration-300">
+            className="sidbar w-[20%]   px-5 font-bold text-xl border-r border-gray-500  transition duration-300">
             <ul className=" ">
               {links.map((element, key) => (
                 <NavLink
