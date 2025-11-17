@@ -14,14 +14,13 @@ function table(props) {
       setdata(res.data.data);
     });
   }, [runuseeffect]);
-  console.log(data);
-  function edituser(id) {
-    try {
-      response = axiosClient
-        .get(`/${props.type}/${id}`)
-        .then((res) => console.log(res.data));
-    } catch (error) {}
-  }
+  // function edituser(id) {
+  //   try {
+  //     response = axiosClient
+  //       .get(`/${props.type}/${id}`)
+  //       .then((res) => console.log(res.data));
+  //   } catch (error) {}
+  // }
   function deletedata(id) {
     try {
       axiosClient
@@ -31,21 +30,18 @@ function table(props) {
       console.log(error);
     }
   }
-
   const showheaders = props.headers.map((header, key) => (
     <th
       key={key}
-      className="px-6 py-3 border-b-2 border-gray-300 text-left leading-4 text-blue-500 tracking-wider">
+      className="px-6 py-3 border-b-2 text-center border-gray-300  leading-4 text-blue-500 tracking-wider">
       {header.name}
     </th>
   ));
   const shwodata = data.map((data, index) => (
     <tr className="table-row" key={index}>
-      <td className="px-6 py-4 whitespace-no-wrap border-b border-gray-500">
-        <div className="flex items-center">
-          <div>
-            <div className="text-sm leading-5 text-gray-800">#{index + 1}</div>
-          </div>
+      <td className="px-6 py-4 whitespace-no-wrap border-b text-center border-gray-500">
+        <div className="flex justify-center items-center">
+          <div className="text-sm leading-5  text-gray-800">#{index + 1}</div>
         </div>
       </td>
       {props.headers.map((header, key) => {
@@ -54,29 +50,37 @@ function table(props) {
             <>
               <td
                 key={key}
-                className="px-6 py-4 whitespace-no-wrap border-b border-gray-500">
+                className="px-6 text-center py-4 whitespace-no-wrap border-b border-gray-500">
                 <div className="text-sm leading-5 text-blue-900">
-                  {header.key !== "roles"
-                    ? header.key == "image"
-                      ? data[header.key].map((img, key) => (
-                          <img key={key} src={requier(img)} />
-                        ))
-                      : data[header.key]
-                    : data[header.key].map((role) => (
-                        <span className="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
-                          <span
-                            aria-hidden
-                            className={`absolute inset-0 ${
-                              role.name == "admin"
-                                ? "bg-green-200"
-                                : role.name == "manager"
-                                ? "bg-yellow-200"
-                                : "bg-blue-200"
-                            } opacity-50 rounded-full`}
-                          />
-                          <span className="relative text-xs">{role.name}</span>
-                        </span>
-                      ))}
+                  {header.key !== "roles" ? (
+                    header.key == "images" ? (
+                      <div className="grid grid-cols-2 gap-1">
+                        {data[header.key].map((img) => (
+                          <>
+                            <img className="inline w-30" src={img.url} />
+                          </>
+                        ))}
+                      </div>
+                    ) : (
+                      data[header.key]
+                    )
+                  ) : (
+                    data[header.key].map((role) => (
+                      <span className="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
+                        <span
+                          aria-hidden
+                          className={`absolute inset-0 ${
+                            role.name == "admin"
+                              ? "bg-green-200"
+                              : role.name == "manager"
+                              ? "bg-yellow-200"
+                              : "bg-blue-200"
+                          } opacity-50 rounded-full`}
+                        />
+                        <span className="relative text-xs">{role.name}</span>
+                      </span>
+                    ))
+                  )}
                 </div>
               </td>
             </>
@@ -85,7 +89,7 @@ function table(props) {
       })}
 
       <td className="px-6 py-4 whitespace-no-wrap text-right border-b border-gray-500 text-sm leading-5">
-        <div className="flex justify-center">
+        <div className="flex justify-center ">
           <button
             onClick={() => deletedata(data.id)}
             className="  cursor-pointer  hover:bg-red-500 text-red-500 hover:text-white   rounded p-1    transition-all duration-300 ">
@@ -105,7 +109,6 @@ function table(props) {
           </button>
           <Link
             to={`${data.id}`}
-            onClick={() => edituser(data.id)}
             className="  cursor-pointer  hover:bg-green-500 text-green-500 hover:text-white   rounded p-1    transition-all duration-300 ">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +174,7 @@ function table(props) {
             <thead>
               <tr className="">
                 {showheaders}
-                <th className="px-6 py-3 border-b-2 border-gray-300 text-left leading-4 text-blue-500 tracking-wider">
+                <th className="px-6 py-3 border-b-2 text-center border-gray-300 leading-4 text-blue-500 tracking-wider">
                   Action
                 </th>
               </tr>

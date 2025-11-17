@@ -34,9 +34,14 @@ function header() {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl">E-commer </h1>
             {cookie.get("auth") && (
-              <Link to={"/dashboard"} className="text-lg">
-                Dashboard
-              </Link>
+              <>
+                <Link to={"/dashboard"} className="text-lg">
+                  Dashboard
+                </Link>
+                <Link to={"/home"} className="text-lg">
+                  Home
+                </Link>
+              </>
             )}
           </div>
           <div className="flex gap-3">

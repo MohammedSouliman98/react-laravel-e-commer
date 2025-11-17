@@ -20,7 +20,7 @@ function products() {
       name: "discount",
     },
     {
-      key: "category",
+      key: "category_name",
       name: "category",
     },
     {

@@ -11,22 +11,55 @@ function productform(props) {
   const [form, setform] = useState({});
   const [openform, setopenform] = useState(false);
   const [selected, setselected] = useState(false);
-  const [error, seterror] = useState();
+  const [error, seterror] = useState([]);
   const id = window.location.pathname.split("/").slice(-1);
   const nav = useNavigate();
   useEffect(() => {
     axiosClient.get(`/${category}`).then((res) => {
-      setcategoryname(res.data);
+      setcategoryname(res.data.data);
     });
   }, []);
 
   if (props.type == "update") {
     useEffect(() => {
       axiosClient.get(`/${product}/${id}`).then((res) => {
-        setform(res.data);
+        setform(res.data.data);
       });
+      form && setopenform(true);
     }, []);
+    console.log(form);
+  } else {
+    if (selected) {
+      setselected(false);
+      axiosClient.post(`/${product}`, form).then((res) => {
+        setform(res.data.data);
+      });
+    }
   }
+
+  const showinmagesformserver = form.images?.map((img, key) => (
+    <div className="flex my-4" key={key}>
+      <img src={img.url} className="w-50 " />
+      <div className="w-full flex flex-col justify-evenly">
+        <div>
+          <span className="font-bold px-5 my-3">{img.name}</span>
+          <div className="font-medium px-5">
+            Size :
+            <span>
+              {Math.floor(img.size / 1024) <= 1024
+                ? Math.floor(img.size / 1024) + "KB"
+                : Math.floor(img.size / 1024 / 1024) + "MB"}
+            </span>
+          </div>
+        </div>
+        <div class="px-2 w-full bg-neutral-quaternary rounded-full h-2 relative">
+          <div
+            class={`progessbar bg-brand bg-blue-500 h-2 rounded-full relative after:content-['${img.size}'] after:absolute after:right-0 after:top-[-25px] `}
+            style={{ width: "30%" }}></div>
+        </div>
+      </div>
+    </div>
+  ));
 
   const showimages = images.map((image) => (
     <div className="flex my-4">
@@ -50,30 +83,9 @@ function productform(props) {
   const setcategory = categoryname.map((category) => (
     <option value={category.id}>{category.name}</option>
   ));
-  // form.category !== "Select Category" && setopenform(true);
 
   function handlechange(e) {
     const { name, value } = e.target;
-
-    // if (name === "category") {
-    //   // عند اختيار الكاتيجوري، نرسل البيانات للباكاند
-    //   const newForm = { ...form, category_id: value };
-    //   setForm(newForm);
-
-    //   axiosClient
-    //     .post(`/${product}`, newForm)
-    //     .then((res) => {
-    //       setForm(res.data.data);
-    //       setOpenform(true);
-    //     })
-    //     .catch((err) => {
-    //       setError(err.response?.data?.errors);
-    //     });
-    // } else {
-    //   setForm({ ...form, [name]: value });
-    //   !openform && setOpenform(true);
-    // }
-
     setform({ ...form, [name]: value });
     !openform && setopenform(true);
     e.target.name == "category" && setselected(true);
@@ -89,15 +101,8 @@ function productform(props) {
       axiosClient.post("/image", data);
       data.delete("image");
     }
-    console.log(data);
   }
 
-  if (selected) {
-    setselected(false);
-    axiosClient.post(`/${product}`, form).then((res) => {
-      setform(res.data.data);
-    });
-  }
   function submit(e) {
     e.preventDefault();
 
@@ -110,10 +115,10 @@ function productform(props) {
         })
         .catch((err) => {
           seterror(err.response.data.errors);
+          console.log(error);
         });
     } catch {}
   }
-  console.log(form);
 
   return (
     <div className="    w-full content-center">
@@ -128,7 +133,7 @@ function productform(props) {
         <select
           name="category"
           id="category"
-          value={form.category}
+          value={form.category_id}
           onChange={handlechange}
           className="font-medium  w-fit text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300 ">
           <option value="" disabled={openform}>
@@ -140,6 +145,9 @@ function productform(props) {
         <label className="font-medium  mb-2 text-xl" htmlFor="name">
           product name
         </label>
+        {error.name && form.name.length < 5 && (
+          <p className="text-red-500">{error.name}</p>
+        )}
         <input
           type="text"
           className="font-medium  w-full text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300  "
@@ -153,8 +161,11 @@ function productform(props) {
         <label className="font-medium  mb-2 text-xl" htmlFor="price">
           price
         </label>
+        {error.price && !parseInt(form.price) && (
+          <p className="text-red-500">{error.price}</p>
+        )}
         <input
-          type="text"
+          type="number"
           className="font-medium  w-full text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300  "
           name="price"
           placeholder="price"
@@ -166,8 +177,11 @@ function productform(props) {
         <label className="font-medium  mb-2 text-xl" htmlFor="discount">
           discount
         </label>
+        {error.discount && !parseInt(form.discount) && (
+          <p className="text-red-500">{error.discount}</p>
+        )}
         <input
-          type="text"
+          type="number"
           className="font-medium  w-full text-lg border rounded-xl  border-gray-500/50 outline-0 p-2 ml-2 focus:shadow-lg transition-all duration-300  "
           name="discount"
           placeholder="discount"
@@ -189,7 +203,10 @@ function productform(props) {
           id="images"
           onChange={handelimagechange}
         />
-        <div className="w-full">{showimages}</div>
+        <div className="w-full">
+          {showimages}
+          {showinmagesformserver}
+        </div>
         <button
           disabled={!openform}
           className="w-fit mt-2 px-5 py-2 bg-blue-500 border border-blue-500 text-white rounded capitalize  hover:bg-white hover:text-black transition-all duration-300 ">
