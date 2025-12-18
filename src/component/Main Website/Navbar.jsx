@@ -22,13 +22,13 @@ function Navbar() {
                       Search
                     </label>
                     <input
-                      className="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+                      className="border border-gray-300 text-gray-900 rounded-lg focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
                       type="search"
                       placeholder="Search for products"
                       id="searchProducts"
                     />
                     <button
-                      className="absolute right-0 top-0 p-3"
+                      className="absolute right-0 top-3 p-3"
                       type="button">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -202,13 +202,13 @@ function Navbar() {
                         Search
                       </label>
                       <input
-                        className="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+                        className="border border-gray-300 text-gray-900 rounded-lg  focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
                         type="search"
                         placeholder="Search for products"
                         id="searhNavbar"
                       />
                       <button
-                        className="absolute right-0 top-0 p-3"
+                        className="absolute right-0 top-3 p-3"
                         type="button">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -231,7 +231,7 @@ function Navbar() {
                 </div>
                 <div className="block lg:hidden mb-4">
                   <a
-                    className="btn inline-flex items-center gap-x-2 bg-green-600 text-white border-green-600 disabled:opacity-50 disabled:pointer-events-none hover:text-white hover:bg-green-700 hover:border-green-700 active:bg-green-700 active:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-300 justify-center"
+                    className="btn inline-flex   items-center  gap-x-2  bg-green-600 text-white border-green-600 disabled:opacity-50 disabled:pointer-events-none hover:text-white hover:bg-green-700 hover:border-green-700 active:bg-green-700 active:border-green-700 focus:outline-none  focus:ring-4 focus:ring-green-300 justify-center"
                     data-bs-toggle="collapse"
                     href="#collapseExample"
                     role="button"

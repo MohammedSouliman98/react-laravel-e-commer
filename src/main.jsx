@@ -4,13 +4,13 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import UserProvider from "./component/context/context.jsx";
-
+import ProductPorvider from "./component/context/productContext.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <UserProvider>
+    <ProductPorvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </UserProvider>
+    </ProductPorvider>
   </StrictMode>
 );

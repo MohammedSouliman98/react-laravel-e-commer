@@ -1,7 +1,6 @@
 import Signup from "./component/Auth/signup";
 import Login from "./component/Auth/login";
 import Dashboard from "./component/dashboard/dashboard";
-import MainPage from "./component/Home";
 import Users from "./component/dashboard/users/users";
 import RequierAuth from "./component/Auth/requierAuth";
 import UpdateUser from "./component/dashboard/users/updateUser";
@@ -14,12 +13,11 @@ import Updatecategory from "./component/dashboard/category/updatecategory";
 import Products from "./component/dashboard/products/products";
 import Createproduts from "./component/dashboard/products/createporducts";
 import Updateproducts from "./component/dashboard/products/updateproduct";
-import Home from "./component/Home";
+import Home from "./component/userhome/Home";
+import Productdetails from "./porductdetails";
 function App() {
   return (
     <>
-      {/* <MainPage /> */}
-
       <Routes>
         <Route element={<RequierAuth allowedrole={["writer", "admin"]} />}>
           <Route path="/dashboard" element={<Dashboard />}>
@@ -41,7 +39,9 @@ function App() {
           </Route>
         </Route>
         <Route path="/*" element={<Error />} />
-        <Route path="/home" element={<Home />} />
+        <Route path="/home" element={<Home />}>
+          <Route path="product/:id" element={<Productdetails />} />
+        </Route>
         <Route path="/register" element={<Signup />} />
         <Route path="/login" element={<Login />} />
       </Routes>
