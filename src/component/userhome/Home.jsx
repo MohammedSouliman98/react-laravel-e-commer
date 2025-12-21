@@ -5,7 +5,7 @@ import Discount from "../Main Website/Discount";
 import Categories from "../Main Website/Categories";
 import Herosection from "../Main Website/Herosection";
 import Products from "../Main Website/Porducts";
-import Test from "../../porductdetails";
+import { Outlet } from "react-router-dom";
 export default function Home() {
   return (
     <>
@@ -14,6 +14,7 @@ export default function Home() {
       <Categories type={"category"} />
       <Discount />
       <Products type={"product"} />
+      <Outlet />
       <Footer />
     </>
   );

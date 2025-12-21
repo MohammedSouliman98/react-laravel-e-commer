@@ -8,6 +8,7 @@ export default function requierAuth({ allowedrole }) {
   const [user, setuser] = useState([]);
   const cookie = new Cookies();
   const roles = cookie.get("roles");
+
   useEffect(() => {
     async function getuser() {
       try {

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { data, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axiosClient from "../../api/axios";
 import { category, product } from "../../api/api";
 import img from "../../Auth/image.jpg";
-import axios from "axios";
 
 function productform(props) {
   const [categoryname, setcategoryname] = useState([]);

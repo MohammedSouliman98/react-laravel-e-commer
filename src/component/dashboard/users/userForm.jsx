@@ -19,6 +19,8 @@ function userForm(props) {
       axiosClient.get(`/${users}/${id}`).then((res) => {
         setusername(res.data.data.name);
         setemail(res.data.data.email);
+        setrole(res.data.data.roles[0].name);
+        // console.log();
       });
     }, []);
   }

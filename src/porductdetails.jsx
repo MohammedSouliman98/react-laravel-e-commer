@@ -20,7 +20,7 @@ export default function Productdetails() {
   // const [productdetail, setproductdetail] = useState({});
   const { id } = useParams();
   const { Allproducts } = useProduct();
-
+  const slideref = useRef();
   const productDetail = useMemo(() => {
     if (id && Allproducts) {
       return Allproducts.find((product) => product.id === parseInt(id));
@@ -32,11 +32,18 @@ export default function Productdetails() {
     document.getElementById("product_modal").classList.add("hidden");
     nav("/home");
   }
-  console.log(productDetail);
+
+  function showimage(e) {
+    const imgsrc = e.target.src;
+    const mainSlide = document.querySelector(".main-slide");
+
+    console.log(slideref.current.swiper);
+  }
+
   return (
     <>
       <div
-        className="w-full h-full modal fade bg-white/25 z-5 fixed top-0 right-0 left-0 bottom-0 content-center  "
+        className="animate-fade-in  w-full overflow-auto modal fade bg-white/25 z-5 fixed top-0 right-0 left-0 bottom-0 content-center  "
         id="product_modal">
         <div className="w-[90%] h-auto mt-7 relative rounded-2xl  bg-white  mx-auto">
           <div className="modal-content">
@@ -91,7 +98,7 @@ export default function Productdetails() {
                           >
                             {/* img */}
                             <img
-                              className="object-cover mx-auto h-100 rounded-xl"
+                              className="main-slide object-cover mx-auto h-100 rounded-xl"
                               src={image.url}
                               alt
                             />
@@ -151,6 +158,7 @@ export default function Productdetails() {
                                   src={image.url}
                                   className="object-cover w-full h-20"
                                   alt
+                                  onClick={showimage}
                                 />
                               </div>
                             </SwiperSlide>

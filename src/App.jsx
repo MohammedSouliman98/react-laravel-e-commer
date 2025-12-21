@@ -15,6 +15,7 @@ import Createproduts from "./component/dashboard/products/createporducts";
 import Updateproducts from "./component/dashboard/products/updateproduct";
 import Home from "./component/userhome/Home";
 import Productdetails from "./porductdetails";
+import Showuserinfo from "./showuserinfo";
 function App() {
   return (
     <>
@@ -41,6 +42,7 @@ function App() {
         <Route path="/*" element={<Error />} />
         <Route path="/home" element={<Home />}>
           <Route path="product/:id" element={<Productdetails />} />
+          <Route path="info/:id" element={<Showuserinfo />} />
         </Route>
         <Route path="/register" element={<Signup />} />
         <Route path="/login" element={<Login />} />

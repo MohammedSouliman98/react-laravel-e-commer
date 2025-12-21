@@ -29,7 +29,10 @@ function signup() {
         })
         .then((res) => {
           cookie.set("auth", res.data.token);
-          cookie.set("name", res.data.data.name);
+          cookie.set("user", {
+            name: res.data.data.name,
+            id: res.data.data.id,
+          });
           cookie.set("roles", res.data.data.roles[0].name);
 
           userauth.setauth(res.data);

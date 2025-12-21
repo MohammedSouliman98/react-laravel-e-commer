@@ -10,6 +10,10 @@ function category() {
       key: "name",
       name: "category",
     },
+    {
+      key: "images",
+      name: "images",
+    },
   ];
 
   return (

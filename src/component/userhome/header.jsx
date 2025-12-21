@@ -20,7 +20,11 @@ function header() {
     try {
       await axiosClient
         .post(`/${logout}`)
-        .then(cookie.remove("auth"))
+        .then(
+          cookie.remove("auth"),
+          cookie.remove("user"),
+          cookie.remove("roles")
+        )
         .then(nav("/login"));
     } catch (error) {
       console.log(error);
@@ -54,7 +58,7 @@ function header() {
                     <button
                       type="button"
                       class="px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative">
-                      {cookie.get("name")}
+                      {cookie.get("user").name}
                     </button>
                     <button
                       type="button"

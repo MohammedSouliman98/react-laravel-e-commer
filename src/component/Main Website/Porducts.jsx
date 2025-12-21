@@ -9,7 +9,7 @@ function Products(props) {
   const { Allproducts, setAllproducts, selectedporduct, setselectedporduct } =
     useProduct();
   setAllproducts(products);
-  console.log(Allproducts);
+  // console.log(Allproducts);
   let productsFromContext = useEffect(() => {
     axiosClient.get(`/${props.type}`).then((res) => {
       setproducts(res.data.data);
@@ -264,11 +264,10 @@ function Products(props) {
               <h2 className="text-lg">Popular Products</h2>
             </div>
           </div>
-          <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:gap-4 xl:grid-cols-5">
+          <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:gap-4 xl:grid-cols-4">
             {showproduts}
           </div>
         </div>
-        <Outlet />
       </section>
     </>
   );

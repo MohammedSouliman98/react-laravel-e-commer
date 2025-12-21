@@ -1,4 +1,16 @@
+import { Outlet, useNavigate } from "react-router-dom";
+import Cookies from "universal-cookie";
 function Navbar() {
+  const nav = useNavigate();
+
+  const cookie = new Cookies();
+
+  const idforlogedin = cookie.get("user")?.id ?? "";
+
+  function showinfo(id = idforlogedin) {
+    idforlogedin ? nav(`info/${id}`) : nav("/login");
+  }
+
   return (
     <>
       <div>
@@ -103,7 +115,7 @@ function Navbar() {
                   </div>
                   <div>
                     <a
-                      href="#!"
+                      onClick={() => showinfo()}
                       className="text-gray-600"
                       data-bs-toggle="modal"
                       data-bs-target="#userModal">
