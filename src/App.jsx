@@ -42,7 +42,9 @@ function App() {
         <Route path="/*" element={<Error />} />
         <Route path="/home" element={<Home />}>
           <Route path="product/:id" element={<Productdetails />} />
-          <Route path="info/:id" element={<Showuserinfo />} />
+          <Route path="info/:id" element={<Showuserinfo isauth={true} />} />
+          {/* <Route path="login" element={<Showuserinfo isauth={false} />} /> */}
+          {/* <Route path="register" element={<Showuserinfo isauth={false} />} /> */}
         </Route>
         <Route path="/register" element={<Signup />} />
         <Route path="/login" element={<Login />} />

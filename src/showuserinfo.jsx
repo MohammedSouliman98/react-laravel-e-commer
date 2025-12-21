@@ -3,20 +3,38 @@ import { useState } from "react";
 import React, { useEffect } from "react";
 import Cookies from "universal-cookie";
 import axiosClient from "./component/api/axios";
-export default function Productdetails() {
+import { logout } from "./component/api/api";
+export default function Productdetails(props) {
   const nav = useNavigate();
   const [userinfo, setuserinfo] = useState({});
-  useEffect(() => {
-    axiosClient.get("userinfo").then((res) => {
-      setuserinfo(res.data.data);
-    });
-  }, []);
+  let cookie = new Cookies();
+  if (props.isauth) {
+    useEffect(() => {
+      axiosClient.get("userinfo").then((res) => {
+        setuserinfo(res.data.data);
+      });
+    }, []);
+  }
 
   function handelcolse() {
     document.getElementById("product_modal").classList.add("hidden");
     nav("/home");
   }
-  console.log(userinfo);
+
+  async function handlelogout() {
+    try {
+      await axiosClient
+        .post(`/${logout}`)
+        .then(
+          cookie.remove("auth"),
+          cookie.remove("user"),
+          cookie.remove("roles")
+        )
+        .then((window.location.pathname = "/login"));
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
   return (
     <>
@@ -50,18 +68,30 @@ export default function Productdetails() {
               </button>
             </div>
             <div className="modal-body p-8">
-              <div className="userinfo capitalize  font-bold">
-                <h1>user info</h1>
-                <div>
-                  <span>user name : {userinfo.name}</span>
+              {props.isauth ? (
+                <div className="userinfo capitalize  font-bold">
+                  <div className="flex justify-between px-10">
+                    <h1>user info</h1>
+                    <button
+                      type="button"
+                      onClick={handlelogout}
+                      class="block w-fit cursor-pointer px-3 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 ltr:text-left rtl:text-right">
+                      Logout
+                    </button>
+                  </div>
+                  <div>
+                    <span>user name : {userinfo.name}</span>
+                  </div>
+                  <div>
+                    <span>user email : {userinfo.email}</span>
+                  </div>
+                  <div>
+                    <span>user created_at : {userinfo.created_at}</span>
+                  </div>
                 </div>
-                <div>
-                  <span>user email : {userinfo.email}</span>
-                </div>
-                <div>
-                  <span>user created_at : {userinfo.created_at}</span>
-                </div>
-              </div>
+              ) : (
+                <div className="authform">lkjsldk</div>
+              )}
             </div>
           </div>
         </div>

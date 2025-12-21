@@ -10,6 +10,11 @@ function Navbar() {
   function showinfo(id = idforlogedin) {
     idforlogedin ? nav(`info/${id}`) : nav("/login");
   }
+  function togglemenu() {
+    const navmenu = document.querySelector(".navbar");
+    navmenu.classList.toggle("hidden");
+    navmenu.style.height = "auto";
+  }
 
   return (
     <>
@@ -178,6 +183,7 @@ function Navbar() {
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="icon icon-tabler icon-tabler-menu-2 text-gray-800"
+                        onClick={togglemenu}
                         width={24}
                         height={24}
                         viewBox="0 0 24 24"
@@ -199,7 +205,7 @@ function Navbar() {
           </div>
         </div>
         <nav
-          className="navbar relative navbar-expand-lg lg:flex lg:flex-wrap items-center content-between text-black navbar-default"
+          className="navbar hidden relative navbar-expand-lg lg:flex lg:flex-wrap items-center content-between text-black navbar-default"
           aria-label="Offcanvas navbar large">
           <div className="container max-w-7xl mx-auto w-full xl:px-4 lg:px-0">
             <div
@@ -422,11 +428,13 @@ function Navbar() {
                         Mega menu
                       </a>
                     </li>
-                    <li className="nav-item">
-                      <a className="nav-link" href="/dashboard">
-                        Dashboard
-                      </a>
-                    </li>
+                    {cookie.get("roles") === "admin" && (
+                      <li className="nav-item">
+                        <a className="nav-link" href="/dashboard">
+                          Dashboard
+                        </a>
+                      </li>
+                    )}
                   </ul>
                 </div>
               </div>

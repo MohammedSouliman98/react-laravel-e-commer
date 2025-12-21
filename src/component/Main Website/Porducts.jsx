@@ -6,6 +6,7 @@ import { useProduct } from "../context/productContext";
 function Products(props) {
   const [products, setproducts] = useState([]);
   const [currentproduct, setcurrentproduct] = useState({});
+  const [wishlist, setwishlist] = useState([]);
   const { Allproducts, setAllproducts, selectedporduct, setselectedporduct } =
     useProduct();
   setAllproducts(products);
@@ -22,6 +23,14 @@ function Products(props) {
     document.getElementById("product_modal") &&
       document.getElementById("product_modal").classList.remove("hidden");
   }
+
+  function setproductinloaclstorage(id) {
+    setwishlist((prev) => [...prev, products.find((p) => p.id === id)]);
+    localStorage.setItem("wishlist", wishlist);
+  }
+  // localStorage.removeItem("wishlist");
+  // console.log(localStorage.getItem("wishlist"));
+  // [...localStorage.getItem("wishlist")].map((item) => console.log(item));
 
   const showproduts = products.map((product) => (
     <div className="relative rounded-lg break-words border bg-white border-gray-300 card-product hover:border-green-600">
@@ -73,6 +82,7 @@ function Products(props) {
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="icon icon-tabler icon-tabler-heart"
+                onClick={() => setproductinloaclstorage(product.id)}
                 width={16}
                 height={16}
                 viewBox="0 0 24 24"

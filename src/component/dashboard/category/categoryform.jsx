@@ -8,9 +8,14 @@ function categoryForm(props) {
     name: "",
     images: [],
   });
+
+  const [imagepreview, setimagepreview] = useState();
+
+  const { name, images } = categoryform;
   const [error, seterror] = useState();
   const id = window.location.pathname.split("/").slice(-1);
   const nav = useNavigate();
+  const data = new FormData();
 
   if (props.type == "update") {
     useEffect(() => {
@@ -20,45 +25,56 @@ function categoryForm(props) {
     }, []);
   }
 
-  function handlecategoryform(e) {
-    setcategoryform({ ...categoryform, images: e.target.files[0] });
+  function handelimagechange(e) {
+    const file = e.target.files[0];
+    setimagepreview(URL.createObjectURL(file));
+    setcategoryform({ ...categoryform, images: file });
   }
 
-  const showinmagesformserver = categoryform.images?.map((img, key) => (
-    <div className="flex my-4" key={key}>
-      <img src={img.url} className="w-50 " />
+  const showinmagesformserver = categoryform.images.length !== 0 && (
+    <div className="flex my-4">
+      <img src={images[0]?.url} className="w-50 " />
       <div className="w-full flex flex-col justify-evenly">
         <div>
-          <span className="font-bold px-5 my-3">{img.name}</span>
+          <span className="font-bold px-5 my-3">{name}</span>
+        </div>
+      </div>
+    </div>
+  );
+  const showinmagespreviwe = imagepreview && (
+    <div className="flex my-4">
+      <img src={imagepreview} className="w-50 " />
+      <div className="w-full flex flex-col justify-evenly">
+        <div>
+          <span className="font-bold px-5 my-3">{images?.name}</span>
           <div className="font-medium px-5">
             Size :
             <span>
-              {Math.floor(img.size / 1024) <= 1024
-                ? Math.floor(img.size / 1024) + "KB"
-                : Math.floor(img.size / 1024 / 1024) + "MB"}
+              {Math.floor(images?.size / 1024) <= 1024
+                ? Math.floor(images?.size / 1024) + "KB"
+                : Math.floor(images?.size / 1024 / 1024) + "MB"}
             </span>
           </div>
         </div>
         <div class="px-2 w-full bg-neutral-quaternary rounded-full h-2 relative">
           <div
-            class={`progessbar bg-brand bg-blue-500 h-2 rounded-full relative after:content-['${img.size}'] after:absolute after:right-0 after:top-[-25px] `}
+            class={`progessbar bg-brand bg-blue-500 h-2 rounded-full relative after:content-['${categoryform.images.size}'] after:absolute after:right-0 after:top-[-25px] `}
             style={{ width: "30%" }}></div>
         </div>
       </div>
     </div>
-  ));
-  console.log(categoryform);
+  );
 
   function submit(e) {
     e.preventDefault();
-    const data = new FormData();
     data.append("name", categoryform.name);
     data.append("images", categoryform.images);
     console.log(data);
+
     try {
       if (props.type == "update") {
         axiosClient
-          .patch(`/${category}/${id}`, data)
+          .put(`/${category}/${id}`, data)
           .then((res) => {
             console.log(res.data);
             nav("/dashboard/categorys");
@@ -96,12 +112,12 @@ function categoryForm(props) {
           placeholder="user name"
           id="username"
           value={categoryform.name}
-          onChange={(e) =>
+          onChange={(e) => {
             setcategoryform({
               ...categoryform,
               [e.target.name]: e.target.value,
-            })
-          }
+            });
+          }}
         />
         <label className="font-medium  mb-2 text-xl" htmlFor="images">
           {showinmagesformserver.length == 0
@@ -114,9 +130,9 @@ function categoryForm(props) {
           name="images"
           placeholder="images"
           id="images"
-          onChange={handlecategoryform}
+          onChange={handelimagechange}
         />
-        {showinmagesformserver}
+        {showinmagespreviwe || showinmagesformserver}
 
         <button className="w-fit mt-2 px-5 py-2 bg-blue-500 border border-blue-500 text-white rounded capitalize  hover:bg-white hover:text-black transition-all duration-300 ">
           {props.type}

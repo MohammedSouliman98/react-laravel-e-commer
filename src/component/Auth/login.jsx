@@ -31,7 +31,8 @@ function login() {
             id: res.data.data.id,
           });
           cookie.set("roles", res.data.data.roles[0].name);
-          window.location.pathname = "/dashboard";
+          window.location.pathname =
+            res.data.data.roles[0].name === "admin" ? "/dashboard" : "/home";
         });
     } catch (err) {
       error = err;

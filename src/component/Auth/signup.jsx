@@ -15,7 +15,6 @@ function signup() {
   const [accept, setaccept] = useState();
   const [error, seterror] = useState();
   const cookie = new Cookies();
-  const userauth = useContext(User);
   function submit(e) {
     e.preventDefault();
     setaccept(true);
@@ -35,8 +34,8 @@ function signup() {
           });
           cookie.set("roles", res.data.data.roles[0].name);
 
-          userauth.setauth(res.data);
-          window.location.pathname = "/dashboard";
+          window.location.pathname =
+            res.data.data.roles[0].name === "admin" ? "/dashboard" : "/home";
         });
     } catch (err) {
       error = err;

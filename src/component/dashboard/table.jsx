@@ -66,7 +66,12 @@ function table(props) {
                 <div className="text-sm leading-5 text-blue-900">
                   {header.key !== "roles" ? (
                     header.key == "images" ? (
-                      <div className="grid grid-cols-2 gap-1">
+                      <div
+                        className={
+                          props.type === "product"
+                            ? "grid grid-cols-2 gap-1"
+                            : ""
+                        }>
                         {data[header.key].map((img) => (
                           <>
                             <img className="inline w-30" src={img.url} />

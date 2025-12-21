@@ -27,7 +27,7 @@ function Categories(props) {
         <div className="relative rounded-lg break-words border bg-white border-gray-300 transition duration-75 hover:transition hover:duration-500 ease-in-out hover:border-green-600 hover:shadow-md">
           <div className="py-4 text-center">
             <img
-              src="src/assets/images/category/category-dairy-bread-eggs.jpg"
+              src={category.images[0].url}
               alt="Grocery Ecommerce Template"
               className="mb-3 m-auto w-20"
             />

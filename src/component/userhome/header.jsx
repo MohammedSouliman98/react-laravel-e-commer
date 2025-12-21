@@ -25,7 +25,7 @@ function header() {
           cookie.remove("user"),
           cookie.remove("roles")
         )
-        .then(nav("/login"));
+        .then((window.location.pathname = "/login"));
     } catch (error) {
       console.log(error);
     }
